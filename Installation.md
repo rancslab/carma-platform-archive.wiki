@@ -15,6 +15,13 @@ cd ../../carma-platform/docker
 sudo ./build-image.sh -d
 cd ../../carma-web-ui/docker
 sudo ./build-image.sh -d
+
+cd ~/carma_ws/src/dataspeed_can_driver/docker
+sudo ./build-image.sh -d
+cd ~/carma_ws/src/dataspeed_controller_driver/docker
+sudo ./build-image.sh -d
+cd ~/carma_ws/src/ouster_lidar_driver/docker
+sudo ./build-image.sh -d
 ```
 
 CARMA expects certain information about the vehicle configuration and calibration in the `/opt/carma/vehicle` directory. This information is already version controlled in our [`carma-config` repository](https://github.com/rancslab/carma-config) and was cloned as a part of the `curl`. Thus, we shall symlink the expected folder locations to the cloned repository. Replace `ford_fusion_2016` with the proper folder name for the vehicle.
