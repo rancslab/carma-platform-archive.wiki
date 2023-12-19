@@ -5,7 +5,7 @@ curl -L https://raw.githubusercontent.com/rancslab/carma-platform/develop/carma-
 code ~/carma_ws
 ```
 
-Next, we will manually build CARMA and its core dependencies.
+Next, we will manually build CARMA and its core dependencies. Building the Docker images may take a few minutes.
 ```
 cd ~/carma_ws/src/carma-base/docker
 sudo ./build-image.sh -d
