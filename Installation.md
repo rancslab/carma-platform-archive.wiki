@@ -1,0 +1,25 @@
+First, we need to make a working directory for our code and then clone the CARMA platform and its dependencies. For convention, we will place it under the home folder and call it `carma_ws`.
+```
+cd ~/carma_ws
+curl -L https://raw.githubusercontent.com/rancslab/carma-platform/develop/carma-platform.repos | vcs import
+code ~/carma_ws
+```
+
+Next, we will manually build CARMA and its core dependencies.
+```
+cd ~/carma_ws/src/carma-base/docker
+sudo ./build-image.sh -d
+cd ../../autoware.ai/docker
+sudo ./build-image.sh -d
+cd ../../carma-platform/docker
+sudo ./build-image.sh -d
+cd ../../carma-web-ui/docker
+sudo ./build-image.sh -d
+```
+
+CARMA expects certain information about the vehicle configuration and calibration in the `/opt/carma/vehicle` directory. This information is already version controlled in our [`carma-config` repository](https://github.com/rancslab/carma-config) and was cloned as a part of the `curl`. Thus, we shall symlink the expected folder locations to the cloned repository. Replace `ford_fusion_2016` with the proper folder name for the vehicle.
+```
+ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016 /opt/carma/vehicle/config
+ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016_calibration /opt/carma/vehicle/calibration
+```
+
