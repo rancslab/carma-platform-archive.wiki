@@ -1,3 +1,5 @@
+Follow the confluence pages on installing prerequisites first and stop on the VS Code section before `curl` is ran to clone CARMA platform.
+
 First, we need to make a working directory for our code and then clone the CARMA platform and its dependencies. For convention, we will place it under the home folder and call it `carma_ws`.
 ```
 cd ~/carma_ws
