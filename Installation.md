@@ -32,3 +32,4 @@ ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016 /opt/carma/vehicle/
 ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016_calibration /opt/carma/vehicle/calibration
 ```
 
+In an incognito tab go to `localhost` to open the CARMA Web UI, then run `sudo carma start all` in the terminal.
