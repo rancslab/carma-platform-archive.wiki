@@ -1,0 +1,5 @@
+- [`carma-platform.repos`](https://github.com/rancslab/carma-platform/blob/develop/carma-platform.repos)
+  - Changed `carma-config` url to use our fork, change `autoware.ai` to use VT ASIM lab's fork.
+  - Added VT ASIM drivers for Dataspeed CAN, Dataspeed ULC, and Ouster LiDAR.
+- `carma/launch/guidance.launch.py` and `localization_manager/config/parameters.yaml`
+  - Use twist
