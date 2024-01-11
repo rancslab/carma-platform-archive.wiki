@@ -26,6 +26,9 @@ cd ~/carma_ws/src/ouster_lidar_driver/docker
 sudo ./build-image.sh -d
 ```
 
+Trouble Shooting
+- For error `sudo: ./build-image.sh: command not found`, run `chmod +x build-image.sh` and then rerun the shell file.
+
 CARMA expects certain information about the vehicle configuration and calibration in the `/opt/carma/vehicle` directory. This information is already version controlled in our [`carma-config` repository](https://github.com/rancslab/carma-config) and was cloned as a part of the `curl`. Thus, we shall symlink the expected folder locations to the cloned repository. Replace `ford_fusion_2016` with the proper folder name for the vehicle.
 ```
 ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016 /opt/carma/vehicle/config
