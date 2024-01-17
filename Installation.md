@@ -3,27 +3,29 @@ Follow the confluence pages on installing prerequisites first and stop on the VS
 First, we need to make a working directory for our code and then clone the CARMA platform and its dependencies. For convention, we will place it under the home folder and call it `carma_ws`.
 ```
 cd ~/carma_ws
-curl -L https://raw.githubusercontent.com/rancslab/carma-platform/develop/carma-platform.repos | vcs import
+curl -L https://raw.githubusercontent.com/rancslab/carma-platform-stable/main/carma-platform.repos| vcs import
 code ~/carma_ws
 ```
 
 Next, we will manually build CARMA and its core dependencies. Building the Docker images may take a few minutes.
 ```
-cd ~/carma_ws/src/carma-base/docker
+cd ~/carma_tag/src/carma-base/docker
 sudo ./build-image.sh -d
 cd ../../autoware.ai/docker
 sudo ./build-image.sh -d
 cd ../../carma-platform/docker
+chmod +x build-image.sh
 sudo ./build-image.sh -d
 cd ../../carma-web-ui/docker
 sudo ./build-image.sh -d
 
-cd ~/carma_ws/src/dataspeed_can_driver/docker
+cd ~/carma_tag/src/dataspeed_can_driver/docker
 sudo ./build-image.sh -d
-cd ~/carma_ws/src/dataspeed_controller_driver/docker
+cd ~/carma_tag/src/dataspeed_controller_driver/docker
 sudo ./build-image.sh -d
-cd ~/carma_ws/src/ouster_lidar_driver/docker
+cd ~/carma_tag/src/ouster_lidar_driver/docker
 sudo ./build-image.sh -d
+
 ```
 
 Trouble Shooting
@@ -31,8 +33,8 @@ Trouble Shooting
 
 CARMA expects certain information about the vehicle configuration and calibration in the `/opt/carma/vehicle` directory. This information is already version controlled in our [`carma-config` repository](https://github.com/rancslab/carma-config) and was cloned as a part of the `curl`. Thus, we shall symlink the expected folder locations to the cloned repository. Replace `ford_fusion_2016` with the proper folder name for the vehicle.
 ```
-ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016 /opt/carma/vehicle/config
-ln -s /home/rancs/carma_ws/src/carma-config/ford_fusion_2016_calibration /opt/carma/vehicle/calibration
+ln -s /home/rancs/carma_tag/src/carma-config/ford_fusion_2016 /opt/carma/vehicle/config
+ln -s /home/rancs/carma_tag/src/carma-config/ford_fusion_2016_calibration /opt/carma/vehicle/calibration
 ```
 
 In an incognito tab go to `localhost` to open the CARMA Web UI, then run `sudo carma start all` in the terminal.
