@@ -21,6 +21,7 @@ cd ../../carma-platform/docker
 chmod +x build-image.sh
 sudo ./build-image.sh -d
 cd ../../carma-web-ui/docker
+git checkout tags/carma-system-4.4.0
 sudo ./build-image.sh -d
 
 cd ~/carma_ws_tag/src/dataspeed_can_driver/docker
