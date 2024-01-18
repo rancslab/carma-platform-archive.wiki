@@ -2,14 +2,18 @@ Follow the confluence pages on installing prerequisites first and stop on the VS
 
 First, we need to make a working directory for our code and then clone the CARMA platform and its dependencies. For convention, we will place it under the home folder and call it `carma_ws`.
 ```
-cd ~/carma_ws
-curl -L https://raw.githubusercontent.com/rancslab/carma-platform-stable/main/carma-platform.repos| vcs import
-code ~/carma_ws
+cd ~/carma_ws_tag
+curl -L https://raw.githubusercontent.com/rancslab/carma-platform-stable/main/carma-platform.repos | vcs import
+code ~/carma_ws_tag
 ```
 
 Next, we will manually build CARMA and its core dependencies. Building the Docker images may take a few minutes.
 ```
-cd ~/carma_tag/src/carma-base/docker
+cd ~/carma_ws_tag/src/carma-config/
+git checkout origin/detached
+
+cd ~/carma_ws_tag/src/carma-base/docker
+git checkout tags/carma-system-4.4.3
 sudo ./build-image.sh -d
 cd ../../autoware.ai/docker
 sudo ./build-image.sh -d
@@ -19,11 +23,11 @@ sudo ./build-image.sh -d
 cd ../../carma-web-ui/docker
 sudo ./build-image.sh -d
 
-cd ~/carma_tag/src/dataspeed_can_driver/docker
+cd ~/carma_ws_tag/src/dataspeed_can_driver/docker
 sudo ./build-image.sh -d
-cd ~/carma_tag/src/dataspeed_controller_driver/docker
+cd ~/carma_ws_tag/src/dataspeed_controller_driver/docker
 sudo ./build-image.sh -d
-cd ~/carma_tag/src/ouster_lidar_driver/docker
+cd ~/carma_ws_tag/src/ouster_lidar_driver/docker
 sudo ./build-image.sh -d
 
 ```
